@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Interaktif: Bahan Tambahan Pangan (BTP)</title>
+  <!-- Google Fonts: Poppins & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#2E7D32',
+              greenDark: '#1B5E20',
+              orange: '#FF9800',
+              blue: '#1976D2',
+              blueDark: '#0D47A1',
+              lightGray: '#F5F5F5',
+              darkBg: '#121212',
+              darkCard: '#1E1E1E'
+            }
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            nunito: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(46, 125, 50, 0.3);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(46, 125, 50, 0.6);
+    }
+
+    /* Glassmorphism Classes */
+    .glass-morphism {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .dark .glass-morphism {
+      background: rgba(30, 30, 30, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Animations & Transitions */
+    .fade-enter {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Animation for SVG Illustrations */
+    @keyframes floating {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    .floating-anim {
+      animation: floating 4s ease-in-out infinite;
+    }
+
+    /* Ripple Button Effect */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Card Flip Animation */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 dark:bg-brand-darkBg text-gray-800 dark:text-gray-100 font-nunito min-h-screen transition-colors duration-300 flex flex-col">
+
+  <!-- TOP APP BAR / HEADER (Hidden on Page 1 / Splash Screen) -->
+  <header id="main-header" class="hidden glass-morphism sticky top-0 z-40 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo & Title -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-brand-green text-white rounded-xl flex items-center justify-center shadow-md">
+          <!-- Logo Icon: Beaker with leaf -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-poppins font-bold text-sm md:text-base text-brand-green dark:text-green-400 tracking-wide uppercase leading-tight">Bahan Tambahan Pangan</h1>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Media Interaktif SMK APHP - Fase E</p>
+        </div>
+      </div>
+
+      <!-- Controls & Quick Actions -->
+      <div class="flex items-center space-x-2">
+        <!-- Progress Indicator -->
+        <div class="hidden md:flex items-center space-x-2 mr-4">
+          <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Progres Belajar:</span>
+          <div class="w-24 bg-gray-200 dark:bg-gray-700 h-2 rounded-full overflow-hidden">
+            <div id="progress-bar" class="bg-brand-green h-full transition-all duration-300" style="width: 8.33%;"></div>
+          </div>
+          <span id="progress-text" class="text-xs font-bold text-brand-green">1/13</span>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button id="dark-mode-btn" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Ganti Mode">
+          <svg id="sun-icon" class="w-5 h-5 text-brand-orange hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <svg id="moon-icon" class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button id="fullscreen-btn" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition" title="Layar Penuh">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
+          </svg>
+        </button>
+
+        <!-- Menu Navigation Dropdown for Mobile -->
+        <div class="relative inline-block text-left lg:hidden">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg bg-brand-green text-white hover:bg-brand-greenDark transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <div id="mobile-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-xl shadow-lg bg-white dark:bg-brand-darkCard ring-1 ring-black ring-opacity-5 z-50 overflow-hidden">
+            <div class="py-1" role="menu" aria-orientation="vertical" id="mobile-nav-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-grow flex flex-col justify-between max-w-7xl w-full mx-auto p-4 transition-all duration-300">
+    
+    <!-- PAGES CONTAINER -->
+    <div id="pages-container" class="flex-grow flex items-center justify-center">
+
+      <!-- PAGE 1: SPLASH SCREEN -->
+      <section id="page-1" class="page-section w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center py-12">
+        <div class="floating-anim mb-8 relative">
+          <!-- SVG Illustration: Food Lab beaker combined with leaves and foods -->
+          <svg class="w-48 h-48 mx-auto text-brand-green" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="85" class="stroke-brand-green dark:stroke-green-500" stroke-width="6" stroke-dasharray="10 10"/>
+            <path d="M75 140L90 85V45H110V85L125 140H75Z" class="fill-gray-200 dark:fill-gray-800 stroke-brand-green dark:stroke-green-500" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M80 130H120" class="stroke-brand-orange" stroke-width="4"/>
+            <circle cx="90" cy="115" r="5" class="fill-brand-orange"/>
+            <circle cx="110" cy="100" r="7" class="fill-brand-blue"/>
+            <circle cx="100" cy="125" r="4" class="fill-brand-green"/>
+            <!-- Plant leaves wrapping the flask -->
+            <path d="M100 45C100 45 120 20 140 30C140 30 145 50 120 60" class="fill-green-400 stroke-brand-green" stroke-width="2" stroke-linecap="round"/>
+            <path d="M100 45C100 45 80 20 60 30C60 30 55 50 80 60" class="fill-green-300 stroke-brand-green" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="font-poppins font-extrabold text-4xl md:text-5xl lg:text-6xl text-brand-green dark:text-green-400 mb-2 tracking-tight">
+          BAHAN TAMBAHAN PANGAN
+        </h1>
+        <p class="font-poppins text-lg md:text-xl text-brand-orange font-bold tracking-widest uppercase mb-4">
+          Media Pembelajaran Interaktif
+        </p>
+        <div class="w-20 h-1.5 bg-brand-orange mx-auto rounded-full mb-8"></div>
+        <p class="text-gray-500 dark:text-gray-400 max-w-lg mx-auto mb-10 text-sm md:text-base">
+          Membimbing siswa SMK Agriteknologi Pengolahan Hasil Pertanian (APHP) memahami seluk-beluk penggunaan BTP dalam industri pangan modern secara aman dan legal.
+        </p>
+        
+        <!-- Loading Animation / Start Button -->
+        <div id="loading-container" class="flex flex-col items-center">
+          <div class="animate-spin rounded-full h-12 w-12 border-4 border-brand-green border-t-transparent mb-4"></div>
+          <p class="text-xs text-gray-400 tracking-wider">MEMPERSIAPKAN MATERI BELAJAR...</p>
+        </div>
+        <button id="start-btn" class="hidden ripple px-8 py-4 bg-brand-green hover:bg-brand-greenDark text-white font-poppins font-bold rounded-2xl shadow-xl transition-all duration-300 hover:scale-105">
+          MULAI BELAJAR SEKARANG
+        </button>
+      </section>
+
+      <!-- PAGE 2: BERANDA -->
+      <section id="page-2" class="page-section w-full hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-brand-green dark:text-green-400 rounded-full text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-brand-green animate-ping"></span>
+              <span>SMK APHP - Fase E - Kurikulum Merdeka</span>
+            </div>
+            <h2 class="font-poppins font-extrabold text-3xl md:text-4xl text-brand-green dark:text-green-400 leading-tight">
+              Selamat Datang di Dunia Teknologi Hasil Pertanian!
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base leading-relaxed">
+              Halo calon ahli teknologi pangan! Media pembelajaran interaktif ini dirancang khusus untuk membantu kamu menguasai **Bahan Tambahan Pangan (BTP)**. Sebagai praktisi pengolahan pangan, memahami jenis, fungsi, dan regulasi BTP sangatlah krusial untuk menghasilkan produk pangan yang berkualitas tinggi, berdaya saing, dan yang paling penting: **Aman Dikonsumsi**.
+            </p>
+
+            <!-- Kompetensi & Tujuan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="bg-white dark:bg-brand-darkCard p-4 rounded-xl shadow-sm border border-gray-100 dark:border-neutral-800">
+                <div class="flex items-center space-x-3 mb-2 text-brand-orange">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                  <h3 class="font-poppins font-bold text-sm">Kompetensi Utama</h3>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Pengolahan & pengendalian mutu bahan tambahan makanan sesuai standar.</p>
+              </div>
+
+              <div class="bg-white dark:bg-brand-darkCard p-4 rounded-xl shadow-sm border border-gray-100 dark:border-neutral-800">
+                <div class="flex items-center space-x-3 mb-2 text-brand-blue">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                  </svg>
+                  <h3 class="font-poppins font-bold text-sm">Target Belajar</h3>
+                </div>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Mampu mengidentifikasi jenis, dosis aman, serta membedakan BTP alami dan buatan.</p>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="pt-4">
+              <button onclick="changePage(3)" class="ripple px-6 py-3 bg-brand-green hover:bg-brand-greenDark text-white font-poppins font-bold rounded-xl shadow-lg transition duration-300 inline-flex items-center space-x-2">
+                <span>Mulai Eksplorasi Materi</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Content: Interactive Graphic representing modern food factory -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="floating-anim relative w-full max-w-sm">
+              <div class="absolute inset-0 bg-brand-green/10 rounded-full blur-3xl"></div>
+              <svg class="relative w-full h-auto text-brand-green" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Factory Base -->
+                <rect x="80" y="240" width="240" height="100" rx="12" class="fill-gray-100 dark:fill-gray-800 stroke-brand-green" stroke-width="6"/>
+                <rect x="110" y="270" width="40" height="40" rx="6" class="fill-brand-blue/30 stroke-brand-blue" stroke-width="3"/>
+                <rect x="250" y="270" width="40" height="70" rx="6" class="fill-brand-orange/30 stroke-brand-orange" stroke-width="3"/>
+                <!-- Chimneys -->
+                <rect x="120" y="180" width="30" height="60" class="fill-gray-200 dark:fill-gray-700 stroke-brand-green" stroke-width="6"/>
+                <rect x="170" y="150" width="40" height="90" class="fill-gray-200 dark:fill-gray-700 stroke-brand-green" stroke-width="6"/>
+                <!-- Smoke/Bubbles (Interactive-looking) -->
+                <circle cx="135" cy="140" r="12" class="fill-green-200 stroke-brand-green" stroke-width="3"/>
+                <circle cx="190" cy="100" r="18" class="fill-orange-200 stroke-brand-orange" stroke-width="3"/>
+                <circle cx="210" cy="60" r="10" class="fill-blue-200 stroke-brand-blue" stroke-width="3"/>
+                <!-- Conveyor Belt with Food Package -->
+                <line x1="60" y1="340" x2="340" y2="340" class="stroke-brand-green" stroke-width="8" stroke-linecap="round"/>
+                <rect x="180" y="315" width="40" height="25" rx="4" class="fill-yellow-600 stroke-brand-orange" stroke-width="3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: APA ITU BTP -->
+      <section id="page-3" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Apa itu Bahan Tambahan Pangan?</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Definisi, Tujuan, & Alur Proses</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- Left Info Card -->
+            <div class="md:col-span-5 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 space-y-4">
+              <div class="p-3 bg-green-50 dark:bg-green-950/30 text-brand-green rounded-xl inline-block">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="font-poppins font-bold text-lg text-brand-green dark:text-green-400">Definisi Resmi</h3>
+              <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                Menurut **Peraturan BPOM**, **Bahan Tambahan Pangan (BTP)** adalah bahan yang ditambahkan ke dalam pangan untuk mempengaruhi sifat atau bentuk pangan. BTP bukan merupakan bahan baku utama, melainkan bahan penunjang dengan tujuan teknologi tertentu dalam pembuatan, pengolahan, penyiapan, perlakuan, pengepakan, pengemasan, penyimpanan, atau pengangkutan pangan.
+              </p>
+              
+              <!-- Info Industri Box -->
+              <div class="p-4 bg-orange-50 dark:bg-orange-950/20 border-l-4 border-brand-orange rounded-r-xl">
+                <h4 class="text-xs font-bold text-brand-orange uppercase mb-1">Info Industri 🏭</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300">BTP bukan digunakan untuk menutupi cacat mutu bahan mentah atau praktik sanitasi yang buruk di pabrik. Penggunaannya harus jujur dan murni demi teknologi pengolahan pangan!</p>
+              </div>
+            </div>
+
+            <!-- Right Infographics Column -->
+            <div class="md:col-span-7 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 space-y-6">
+              <h3 class="font-poppins font-bold text-lg text-brand-green dark:text-green-400">Alur Pengaruh BTP pada Produk Pangan</h3>
+              
+              <!-- Flow Steps -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center relative">
+                <!-- Step 1 -->
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-green">Langkah 1</span>
+                  <span class="text-2xl">🌾</span>
+                  <span class="text-xs font-semibold">Bahan Mentah</span>
+                </div>
+                <!-- Step 2 -->
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-green">Langkah 2</span>
+                  <span class="text-2xl">⚙️</span>
+                  <span class="text-xs font-semibold">Proses Olah</span>
+                </div>
+                <!-- Step 3 -->
+                <div class="p-3 bg-green-50 dark:bg-green-950/30 rounded-xl border border-brand-green/30 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-green">Langkah 3</span>
+                  <span class="text-2xl">🧪</span>
+                  <span class="text-xs font-semibold text-brand-green font-bold">Tambah BTP</span>
+                </div>
+                <!-- Step 4 -->
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-green">Langkah 4</span>
+                  <span class="text-2xl">⭐</span>
+                  <span class="text-xs font-semibold">Mutu Naik</span>
+                </div>
+                <!-- Step 5 -->
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-green">Langkah 5</span>
+                  <span class="text-2xl">🛡️</span>
+                  <span class="text-xs font-semibold">Produk Aman</span>
+                </div>
+                <!-- Step 6 -->
+                <div class="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-xl border border-brand-blue/30 flex flex-col items-center justify-between min-h-[120px]">
+                  <span class="text-xs font-bold text-brand-blue">Langkah 6</span>
+                  <span class="text-2xl">⏱️</span>
+                  <span class="text-xs font-semibold text-brand-blue font-bold">Tahan Lama</span>
+                </div>
+              </div>
+
+              <!-- Tahukah Kamu? Box -->
+              <div class="p-4 bg-green-50 dark:bg-green-950/20 border-l-4 border-brand-green rounded-r-xl">
+                <h4 class="text-xs font-bold text-brand-green uppercase mb-1">Tahukah Kamu? 🤔</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300">Penggunaan BTP bukanlah penemuan modern. Ratusan tahun lalu, nenek moyang kita sudah menggunakan kunyit sebagai pewarna nasi kuning serta garam laut untuk mengawetkan ikan tangkapan!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SEJARAH SINGKAT BTP -->
+      <section id="page-4" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Sejarah Singkat Penggunaan BTP</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Garis Waktu Perjalanan BTP dari Tradisional ke Regulasi Modern</p>
+          </div>
+
+          <!-- Horizontal Scrollable Timeline Wrapper -->
+          <div class="relative bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 overflow-hidden">
+            <div class="text-xs text-gray-400 mb-4 flex items-center justify-between">
+              <span>Gunakan scroll horizontal atau geser kartu untuk menjelajahi timeline</span>
+              <span class="animate-pulse">Geser &rarr;</span>
+            </div>
+
+            <!-- Timeline Content Container -->
+            <div class="flex space-x-6 overflow-x-auto pb-6 pt-2 snap-x snap-mandatory">
+              
+              <!-- Card 1 -->
+              <div class="flex-shrink-0 w-72 bg-gray-50 dark:bg-neutral-800 p-5 rounded-xl border border-gray-100 dark:border-neutral-700 snap-center">
+                <div class="text-xs font-bold text-brand-orange uppercase mb-1">Zaman Purba / Kuno</div>
+                <h4 class="font-poppins font-bold text-base text-brand-green dark:text-green-400 mb-2">Garam & Pengasapan</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  Pengawetan tertua menggunakan kristal garam laut untuk menarik air dari daging (plasmolisis mikroba) dan memanfaatkan zat kimia dari asap kayu kelapa agar makanan tahan lama.
+                </p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="flex-shrink-0 w-72 bg-gray-50 dark:bg-neutral-800 p-5 rounded-xl border border-gray-100 dark:border-neutral-700 snap-center">
+                <div class="text-xs font-bold text-brand-orange uppercase mb-1">Zaman Kerajaan Tradisional</div>
+                <h4 class="font-poppins font-bold text-base text-brand-green dark:text-green-400 mb-2">Gula, Cuka & Rempah</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  Masyarakat mulai memfermentasi buah menjadi asam cuka, serta mengental-maniskan makanan dengan nira tebu. Rempah-rempah eksotis digunakan untuk mempercantik aroma produk.
+                </p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="flex-shrink-0 w-72 bg-gray-50 dark:bg-neutral-800 p-5 rounded-xl border border-gray-100 dark:border-neutral-700 snap-center">
+                <div class="text-xs font-bold text-brand-orange uppercase mb-1">Abad ke-19</div>
+                <h4 class="font-poppins font-bold text-base text-brand-green dark:text-green-400 mb-2">Revolusi Industri Pangan</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  Ditemukannya bahan kimia sintetik murni seperti natrium benzoat dan pewarna tekstil sintetis komersial pertama untuk menunjang urbanisasi massal perkotaan yang butuh makanan kemasan.
+                </p>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="flex-shrink-0 w-72 bg-gray-50 dark:bg-neutral-800 p-5 rounded-xl border border-gray-100 dark:border-neutral-700 snap-center">
+                <div class="text-xs font-bold text-brand-orange uppercase mb-1">Pertengahan Abad ke-20</div>
+                <h4 class="font-poppins font-bold text-base text-brand-green dark:text-green-400 mb-2">Standardisasi Codex</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  Lembaga dunia FAO dan WHO berkolaborasi mendirikan Codex Alimentarius Commission untuk menyusun standar internasional demi mencegah penyalahgunaan zat kimia beracun dalam pangan.
+                </p>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="flex-shrink-0 w-72 bg-brand-green/10 dark:bg-green-950/30 p-5 rounded-xl border border-brand-green/30 snap-center">
+                <div class="text-xs font-bold text-brand-green uppercase mb-1">Masa Kini / Era Modern</div>
+                <h4 class="font-poppins font-bold text-base text-brand-green dark:text-green-400 mb-2">Regulasi Ketat BPOM</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                  Setiap BTP yang beredar wajib teruji aman secara klinis dan memiliki Nomor Izin Edar (NIE). Penerapan sistem pelabelan yang transparan demi menjamin keamanan konsumen global.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: FUNGSI BTP -->
+      <section id="page-5" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Fungsi Bahan Tambahan Pangan</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Sentuh kartu untuk melihat detail fungsi & contoh BTP</p>
+          </div>
+
+          <!-- 14 Interactive Function Cards (Grid) -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="function-cards-container">
+            <!-- Dynamically populated via JS for easier maintenance and interactive flipping -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: JENIS-JENIS BTP (KATALOG) -->
+      <section id="page-6" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Katalog Jenis BTP Pilihan</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Eksplorasi Detail Bahan, Cara Kerja, dan Penampakan Visualnya</p>
+          </div>
+
+          <!-- Catalog Filter Tabs -->
+          <div class="flex overflow-x-auto space-x-2 py-2 border-b border-gray-100 dark:border-neutral-800" id="catalog-tabs">
+            <!-- Populated via JS -->
+          </div>
+
+          <!-- Catalog Card Display -->
+          <div class="bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800" id="catalog-display-box">
+            <!-- Filled dynamically with transitions -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: BTP ALAMI DAN SINTETIS -->
+      <section id="page-7" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">BTP Alami vs BTP Sintetis</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Perbandingan Komparatif Kelebihan & Kekurangan untuk Industri Pangan</p>
+          </div>
+
+          <!-- Two Column Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Left: Natural BTP -->
+            <div class="bg-emerald-50/50 dark:bg-emerald-950/10 p-6 rounded-2xl border border-emerald-100 dark:border-emerald-900/30 space-y-4">
+              <div class="flex items-center space-x-3 text-brand-green">
+                <span class="text-3xl">🌿</span>
+                <h3 class="font-poppins font-bold text-xl">Bahan Tambahan Pangan Alami</h3>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300">
+                Bahan tambahan yang diperoleh langsung dari ekstraksi sumber alam hayati seperti tumbuhan, buah, hewan, atau mikroba tanpa rekayasa sintesis kimiawi buatan.
+              </p>
+              
+              <div class="space-y-2">
+                <h4 class="font-bold text-xs text-brand-green uppercase">Kelebihan:</h4>
+                <ul class="text-xs space-y-1 text-gray-600 dark:text-gray-400 list-disc list-inside">
+                  <li>Sangat aman dikonsumsi dan hampir tidak memiliki risiko akumulasi toksisitas.</li>
+                  <li>Mengandung nutrisi tambahan atau antioksidan alami bagi tubuh.</li>
+                  <li>Lebih disukai oleh tren pasar konsumen modern (label hijau/"clean label").</li>
+                </ul>
+              </div>
+
+              <div class="space-y-2">
+                <h4 class="font-bold text-xs text-red-500 uppercase">Kekurangan:</h4>
+                <ul class="text-xs space-y-1 text-gray-600 dark:text-gray-400 list-disc list-inside">
+                  <li>Tidak stabil terhadap pengaruh panas, cahaya matahari ekstrem, dan pH ekstrim.</li>
+                  <li>Memiliki aroma bawaan kuat yang berpotensi memengaruhi aroma asli makanan.</li>
+                  <li>Biaya produksi ekstraksi cenderung mahal dan musiman.</li>
+                </ul>
+              </div>
+
+              <!-- Examples Tagging -->
+              <div class="pt-2">
+                <span class="text-xs font-bold text-gray-500 block mb-1">Contoh Populer:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-emerald-100 dark:border-emerald-900/40">Kunyit (Kurkumin)</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-emerald-100 dark:border-emerald-900/40">Daun Suji (Klorofil)</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-emerald-100 dark:border-emerald-900/40">Garam Laut (NaCl)</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-emerald-100 dark:border-emerald-900/40">Minyak Atsiri Pandan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Synthetic BTP -->
+            <div class="bg-blue-50/50 dark:bg-blue-950/10 p-6 rounded-2xl border border-blue-100 dark:border-blue-900/30 space-y-4">
+              <div class="flex items-center space-x-3 text-brand-blue">
+                <span class="text-3xl">🧪</span>
+                <h3 class="font-poppins font-bold text-xl">Bahan Tambahan Pangan Sintetis</h3>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300">
+                Senyawa kimia hasil rekayasa murni di laboratorium industri kimia pangan yang dirancang meniru atau menyempurnakan struktur zat alami.
+              </p>
+              
+              <div class="space-y-2">
+                <h4 class="font-bold text-xs text-brand-blue uppercase">Kelebihan:</h4>
+                <ul class="text-xs space-y-1 text-gray-600 dark:text-gray-400 list-disc list-inside">
+                  <li>Sangat stabil terhadap fluktuasi suhu pengolahan panas dan masa simpan lama.</li>
+                  <li>Konsentrasi murni, sehingga dosis penggunaan sangat kecil untuk hasil maksimal.</li>
+                  <li>Harga produksi jauh lebih murah dan pasokan stabil tanpa tergantung musim.</li>
+                </ul>
+              </div>
+
+              <div class="space-y-2">
+                <h4 class="font-bold text-xs text-red-500 uppercase">Kekurangan:</h4>
+                <ul class="text-xs space-y-1 text-gray-600 dark:text-gray-400 list-disc list-inside">
+                  <li>Memiliki batasan asupan harian maksimum yang ketat (Acceptable Daily Intake).</li>
+                  <li>Dapat memicu reaksi alergi sensitif, hiperaktivitas anak, atau gangguan metabolik bila berlebihan.</li>
+                  <li>Mendapatkan sentimen negatif dari konsumen yang kurang teredukasi regulasi.</li>
+                </ul>
+              </div>
+
+              <!-- Examples Tagging -->
+              <div class="pt-2">
+                <span class="text-xs font-bold text-gray-500 block mb-1">Contoh Populer:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-blue-100 dark:border-blue-900/40">Tartrazin (Kuning CI 19140)</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-blue-100 dark:border-blue-900/40">Natrium Benzoat</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-blue-100 dark:border-blue-900/40">Aspartam (Pemanis)</span>
+                  <span class="px-2 py-1 bg-white dark:bg-brand-darkCard rounded text-xs font-semibold shadow-sm border border-blue-100 dark:border-blue-900/40">CMC (Carboxymethyl Cellulose)</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 8: CONTOH BTP PADA PRODUK PANGAN -->
+      <section id="page-8" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Penerapan BTP pada Produk Populer</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Pilih produk pangan di bawah ini untuk melihat komposisi BTP di dalamnya</p>
+          </div>
+
+          <!-- Product Selection Grid (9 Products) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-3 text-center" id="products-grid">
+            <!-- Dynamically populated by JS to set active states -->
+          </div>
+
+          <!-- Dynamic Product Detail Panel -->
+          <div class="bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800" id="product-detail-panel">
+            <!-- Loaded dynamically with nice animations -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 9: REGULASI PENGGUNAAN BTP -->
+      <section id="page-9" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Regulasi & Hukum Penggunaan BTP</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Mengapa penggunaan zat penunjang wajib diatur undang-undang?</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- Left Accordion/Lists -->
+            <div class="md:col-span-7 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 space-y-4">
+              <h3 class="font-poppins font-bold text-lg text-brand-green dark:text-green-400">Lembaga Penjaga Keamanan Pangan</h3>
+              
+              <!-- Accordion Group -->
+              <div class="space-y-2">
+                <!-- BPOM -->
+                <details class="group bg-gray-50 dark:bg-neutral-800 p-3 rounded-xl border border-gray-100 dark:border-neutral-700 cursor-pointer" open>
+                  <summary class="flex justify-between items-center font-semibold text-sm text-brand-green">
+                    <span>1. BPOM (Badan Pengawas Obat dan Makanan RI)</span>
+                    <span class="transition group-open:rotate-180">&darr;</span>
+                  </summary>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                    Otoritas tertinggi di Indonesia yang mengesahkan Peraturan Kepala BPOM tentang batas maksimum penggunaan jenis BTP dalam berbagai kategori makanan di tanah air.
+                  </p>
+                </details>
+
+                <!-- SNI -->
+                <details class="group bg-gray-50 dark:bg-neutral-800 p-3 rounded-xl border border-gray-100 dark:border-neutral-700 cursor-pointer">
+                  <summary class="flex justify-between items-center font-semibold text-sm text-brand-green">
+                    <span>2. BSN & SNI (Standar Nasional Indonesia)</span>
+                    <span class="transition group-open:rotate-180">&darr;</span>
+                  </summary>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                    Badan Standardisasi Nasional merancang standar baku proses produk industri, termasuk tata cara pelabelan dan kandungan BTP agar dapat memenuhi jaminan mutu ekspor impor.
+                  </p>
+                </details>
+
+                <!-- Codex -->
+                <details class="group bg-gray-50 dark:bg-neutral-800 p-3 rounded-xl border border-gray-100 dark:border-neutral-700 cursor-pointer">
+                  <summary class="flex justify-between items-center font-semibold text-sm text-brand-green">
+                    <span>3. Codex Alimentarius Commission</span>
+                    <span class="transition group-open:rotate-180">&darr;</span>
+                  </summary>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                    Komisi internasional di bawah naungan PBB (FAO/WHO) yang bertugas menyelaraskan standar pangan global untuk memastikan keselamatan kesehatan perdagangan lintas negara.
+                  </p>
+                </details>
+
+                <!-- FAO/WHO -->
+                <details class="group bg-gray-50 dark:bg-neutral-800 p-3 rounded-xl border border-gray-100 dark:border-neutral-700 cursor-pointer">
+                  <summary class="flex justify-between items-center font-semibold text-sm text-brand-green">
+                    <span>4. JECFA (Joint FAO/WHO Expert Committee on Food Additives)</span>
+                    <span class="transition group-open:rotate-180">&darr;</span>
+                  </summary>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                    Komite ilmiah ahli internasional yang melakukan evaluasi risiko kesehatan dari zat kimia pengisi pangan dan merekomendasikan nilai ADI (Acceptable Daily Intake).
+                  </p>
+                </details>
+              </div>
+            </div>
+
+            <!-- Right Infographic of Regulation Flow -->
+            <div class="md:col-span-5 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 space-y-4">
+              <h3 class="font-poppins font-bold text-base text-brand-green dark:text-green-400">Alur Pengesahan Regulasi BTP</h3>
+              
+              <div class="relative pl-6 border-l-2 border-brand-orange space-y-4 text-xs">
+                <!-- Node 1 -->
+                <div>
+                  <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-brand-orange border-2 border-white dark:border-brand-darkCard"></div>
+                  <h4 class="font-bold text-brand-orange">Penelitian Toksikologi</h4>
+                  <p class="text-gray-500 dark:text-gray-400">Pengujian bahan kimia baru pada sel atau hewan percobaan untuk menguji ambang batas aman (NOAEL).</p>
+                </div>
+                <!-- Node 2 -->
+                <div>
+                  <div class="absolute -left-[9px] top-1/3 w-4 h-4 rounded-full bg-brand-orange border-2 border-white dark:border-brand-darkCard"></div>
+                  <h4 class="font-bold text-brand-orange">Penentuan ADI (Acceptable Daily Intake)</h4>
+                  <p class="text-gray-500 dark:text-gray-400">Asupan harian maksimum zat kimia pangan yang boleh dikonsumsi sepanjang hayat tanpa memicu risiko kesehatan (mg/kg berat badan).</p>
+                </div>
+                <!-- Node 3 -->
+                <div>
+                  <div class="absolute -left-[9px] top-2/3 w-4 h-4 rounded-full bg-brand-green border-2 border-white dark:border-brand-darkCard"></div>
+                  <h4 class="font-bold text-brand-green">Penerbitan Batas Maksimum BPOM</h4>
+                  <p class="text-gray-500 dark:text-gray-400">BPOM merilis angka batas aman miligram zat BTP per kilogram produk makanan yang diizinkan untuk diedarkan secara legal di masyarakat.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 10: BATAS MAKSIMUM PENGGUNAAN -->
+      <section id="page-10" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Uji Batas Penggunaan BTP</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Geser penggeser di bawah untuk melihat simulasi takaran zat kimia di lab pangan</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800">
+            <!-- Left: Interactive Simulator -->
+            <div class="md:col-span-5 flex flex-col items-center space-y-6">
+              
+              <!-- Measuring Beaker SVG -->
+              <div class="relative w-44 h-60">
+                <!-- Liquid Inside Beaker (Dynamic Height and Color) -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Beaker Glass Outline -->
+                  <path d="M30 10 L30 20 L35 25 L35 110 L65 110 L65 25 L70 20 L70 10" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <!-- Tick marks -->
+                  <line x1="38" y1="40" x2="43" y2="40" stroke="#94A3B8" stroke-width="1"/>
+                  <line x1="38" y1="60" x2="45" y2="60" stroke="#94A3B8" stroke-width="1.5"/>
+                  <line x1="38" y1="80" x2="43" y2="80" stroke="#94A3B8" stroke-width="1"/>
+                  <line x1="38" y1="100" x2="45" y2="100" stroke="#94A3B8" stroke-width="1.5"/>
+                  
+                  <!-- Dynamic Liquid Area (Controlled by JS) -->
+                  <path id="beaker-liquid" d="M36 108 L64 108 L64 108 L36 108 Z" fill="#FF9800" opacity="0.75" transition="all 0.3s ease"/>
+                </svg>
+                
+                <!-- Overlay Info -->
+                <div class="absolute bottom-4 left-0 right-0 text-center">
+                  <span id="beaker-text-value" class="text-xl font-extrabold font-poppins text-gray-800 dark:text-white">0%</span>
+                  <p class="text-[10px] text-gray-400 tracking-widest uppercase">Takaran BTP</p>
+                </div>
+              </div>
+
+              <!-- Interactive Slider -->
+              <div class="w-full max-w-xs space-y-2">
+                <input type="range" id="btp-slider" min="1" max="3" value="2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-green">
+                <div class="flex justify-between text-xs font-bold text-gray-400">
+                  <span>Kurang</span>
+                  <span>Sesuai Batas</span>
+                  <span>Berlebihan!</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right: Explanatory Content Panel -->
+            <div class="md:col-span-7 space-y-4" id="slider-explanation-panel">
+              <!-- Dynamically populated based on slider state -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 11: DAMPAK PENGGUNAAN BTP -->
+      <section id="page-11" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Dampak Nyata Penggunaan BTP</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Sisi Baik vs Sisi Buruk Berdasarkan Ketepatan Dosis & Regulasi</p>
+          </div>
+
+          <!-- Dual Panel Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Left Panel: Proper Use (Green Theme) -->
+            <div class="bg-green-50/50 dark:bg-green-950/10 p-6 rounded-2xl border border-brand-green/20 space-y-4">
+              <div class="flex items-center space-x-3 text-brand-green">
+                <span class="text-3xl">✔</span>
+                <h3 class="font-poppins font-bold text-xl">Sesuai Aturan & Dosis</h3>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300">
+                Penerapan BTP secara presisi, higienis, dan terkalibrasi sesuai batas maksimal regulasi BPOM memberikan kontribusi positif yang luar biasa bagi ketahanan pangan nasional.
+              </p>
+
+              <!-- Points -->
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-green-100 dark:bg-green-900 rounded text-brand-green text-xs font-bold mt-0.5">01</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Aman Dikonsumsi Tanpa Khawatir</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Zat akan dimetabolisme sempurna dan dibuang oleh organ ginjal tubuh tanpa penimbunan toxic.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-green-100 dark:bg-green-900 rounded text-brand-green text-xs font-bold mt-0.5">02</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Produk Awet & Bebas Patogen</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Menghambat pembusukan mikroba serta mencegah keracunan bakteri mematikan seperti Clostridium botulinum.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-green-100 dark:bg-green-900 rounded text-brand-green text-xs font-bold mt-0.5">03</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Menjaga Mutu & Estetika Produk</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Warna, kekentalan tekstur, dan kesegaran rasa bertahan konsisten dari lini pabrik hingga meja makan.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Abuse (Red Theme) -->
+            <div class="bg-red-50/50 dark:bg-red-950/10 p-6 rounded-2xl border border-red-200/20 space-y-4">
+              <div class="flex items-center space-x-3 text-red-600">
+                <span class="text-3xl">✖</span>
+                <h3 class="font-poppins font-bold text-xl">Penyalahgunaan & Berlebihan</h3>
+              </div>
+              <p class="text-sm text-gray-600 dark:text-gray-300">
+                Mengabaikan takaran aman, sengaja memakai pewarna kain (non-food grade), atau menyamarkan kualitas produk busuk merupakan pelanggaran hukum berat.
+              </p>
+
+              <!-- Points -->
+              <div class="space-y-3">
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-red-100 dark:bg-red-900 rounded text-red-600 text-xs font-bold mt-0.5">01</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Risiko Kesehatan Akut & Kronis</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Penggunaan berlebih jangka panjang dapat merusak hati, mengganggu saraf, pemicu tumor, hingga alergi berat.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-red-100 dark:bg-red-900 rounded text-red-600 text-xs font-bold mt-0.5">02</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Sanksi Hukum & Penarikan Produk</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Pabrik berisiko ditutup paksa, pencabutan izin edar BPOM, hingga hukuman pidana penjara pemilik industri.</p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="p-1 bg-red-100 dark:bg-red-900 rounded text-red-600 text-xs font-bold mt-0.5">03</div>
+                  <div>
+                    <h4 class="text-xs font-bold font-poppins">Menurunkan Citra Kepercayaan Konsumen</h4>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">Sekali isu produk mengandung zat terlarang atau berlebih mencuat, bisnis makanan akan langsung kolaps.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 12: MENGENAL LABEL KEMASAN -->
+      <section id="page-12" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Membaca Label Informasi BTP</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Interaksi Bedah Kemasan Pangan: Klik bagian label yang bercahaya!</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            
+            <!-- Left: Interactive Package Vector Graphic -->
+            <div class="md:col-span-6 flex justify-center">
+              <div class="relative bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 w-full max-w-sm flex flex-col items-center">
+                
+                <!-- Package SVG Graphic -->
+                <svg class="w-48 h-64 text-brand-green" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Bottle Body -->
+                  <path d="M40 30 L40 10 L80 10 L80 30 L95 45 L95 145 C95 152 89 155 80 155 L40 155 C31 155 25 152 25 145 L25 45 L40 30 Z" class="fill-white dark:fill-gray-800 stroke-brand-green" stroke-width="4"/>
+                  <!-- Label Background Area -->
+                  <rect x="29" y="55" width="62" height="75" rx="2" class="fill-gray-50 dark:fill-neutral-700 stroke-brand-orange/30" stroke-width="2"/>
+                  <!-- Juice inside bottle -->
+                  <rect x="35" y="60" width="50" height="20" rx="2" class="fill-orange-400" opacity="0.6"/>
+                  
+                  <!-- Hotspots as interactive circles -->
+                  <!-- Hotspot 1: Composition -->
+                  <circle cx="60" cy="90" r="6" id="hotspot-composition" class="fill-brand-orange stroke-white cursor-pointer hover:scale-125 transition-transform duration-200 animate-bounce" stroke-width="2"/>
+                  <!-- Hotspot 2: INS Code -->
+                  <circle cx="60" cy="110" r="6" id="hotspot-ins" class="fill-brand-blue stroke-white cursor-pointer hover:scale-125 transition-transform duration-200 animate-bounce" stroke-width="2"/>
+                  <!-- Hotspot 3: BPOM/NIE -->
+                  <circle cx="45" cy="120" r="5" id="hotspot-nie" class="fill-brand-green stroke-white cursor-pointer hover:scale-125 transition-transform duration-200 animate-bounce" stroke-width="1.5"/>
+                  <!-- Hotspot 4: Expiry Date -->
+                  <circle cx="75" cy="120" r="5" id="hotspot-expiry" class="fill-yellow-500 stroke-white cursor-pointer hover:scale-125 transition-transform duration-200 animate-bounce" stroke-width="1.5"/>
+                </svg>
+
+                <div class="mt-4 flex gap-3 text-xs flex-wrap justify-center">
+                  <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded-full bg-brand-orange inline-block"></span> <span>Komposisi</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded-full bg-brand-blue inline-block"></span> <span>Kode INS</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded-full bg-brand-green inline-block"></span> <span>NIE BPOM</span></span>
+                  <span class="flex items-center space-x-1"><span class="w-3.5 h-3.5 rounded-full bg-yellow-500 inline-block"></span> <span>Kedaluwarsa</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Interactive Explanation Window -->
+            <div class="md:col-span-6 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 space-y-4" id="label-explanation-container">
+              <h3 class="font-poppins font-bold text-lg text-brand-green dark:text-green-400">Panduan Pembacaan Kemasan</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400">
+                Setiap produsen pangan wajib menyantumkan informasi kandungan pangan secara transparan pada kemasan produknya. Klik salah satu bulatan berkedip pada kemasan di sebelah kiri untuk melihat penjelasannya secara mendalam.
+              </p>
+              <div class="p-4 bg-gray-50 dark:bg-neutral-800 rounded-xl text-center text-xs text-gray-400 italic">
+                Menunggu pilihan interaksi hotspot...
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 13: RINGKASAN MATERI (MIND MAP) -->
+      <section id="page-13" class="page-section w-full hidden">
+        <div class="space-y-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-poppins font-extrabold text-2xl md:text-3xl text-brand-green dark:text-green-400">Mind Map & Ringkasan Pembelajaran</h2>
+            <p class="text-xs text-brand-orange font-bold uppercase tracking-wider mt-1">Eksplorasi jaring materi BTP. Klik salah satu topik utama untuk rangkuman singkat.</p>
+          </div>
+
+          <!-- Mind Map Container -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Interactive Nodes -->
+            <div class="lg:col-span-6 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 flex flex-col justify-between min-h-[400px]">
+              <h3 class="font-poppins font-bold text-base text-brand-green mb-4">Interaksi Mind Map</h3>
+              
+              <!-- Mind Map Nodes layout via grid/flex -->
+              <div class="relative flex flex-col items-center justify-center space-y-6 py-6">
+                <!-- Center Core Node -->
+                <button onclick="showMindMapDetail('core')" class="ripple px-6 py-3 bg-brand-green text-white font-poppins font-bold rounded-2xl shadow-md border-4 border-emerald-100 dark:border-emerald-900 z-10 hover:scale-105 transition-all">
+                  🌳 BAHAN TAMBAHAN PANGAN (BTP)
+                </button>
+
+                <!-- Sub-nodes Branching Row -->
+                <div class="flex flex-wrap justify-center gap-2 max-w-md w-full">
+                  <button onclick="showMindMapDetail('def')" class="ripple px-3 py-2 bg-brand-orange/10 dark:bg-brand-orange/20 text-brand-orange hover:bg-brand-orange hover:text-white font-poppins font-semibold text-xs rounded-xl border border-brand-orange/30 transition-all">
+                    1. Pengertian
+                  </button>
+                  <button onclick="showMindMapDetail('types')" class="ripple px-3 py-2 bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue hover:bg-brand-blue hover:text-white font-poppins font-semibold text-xs rounded-xl border border-brand-blue/30 transition-all">
+                    2. Jenis & Fungsi
+                  </button>
+                  <button onclick="showMindMapDetail('compare')" class="ripple px-3 py-2 bg-emerald-100 dark:bg-emerald-950/30 text-brand-green hover:bg-brand-green hover:text-white font-poppins font-semibold text-xs rounded-xl border border-brand-green/30 transition-all">
+                    3. Alami & Sintetis
+                  </button>
+                  <button onclick="showMindMapDetail('reg')" class="ripple px-3 py-2 bg-purple-100 dark:bg-purple-950/30 text-purple-700 hover:bg-purple-700 hover:text-white font-poppins font-semibold text-xs rounded-xl border border-purple-300 transition-all">
+                    4. Regulasi & Batas
+                  </button>
+                  <button onclick="showMindMapDetail('safety')" class="ripple px-3 py-2 bg-red-100 dark:bg-red-950/30 text-red-600 hover:bg-red-600 hover:text-white font-poppins font-semibold text-xs rounded-xl border border-red-300 transition-all">
+                    5. Dampak Aman
+                  </button>
+                </div>
+              </div>
+
+              <!-- Back to start -->
+              <div class="text-center">
+                <button onclick="changePage(2)" class="ripple px-4 py-2 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-xl text-xs font-semibold">
+                  Kembali ke Beranda Utama
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Detail Panel -->
+            <div class="lg:col-span-6 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 flex flex-col justify-between" id="mindmap-explanation">
+              <!-- Loaded dynamically with nice animations -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- MAIN CONTROLLER (PREVIOUS & NEXT NAVIGATION BUTTONS) (Hidden on Page 1) -->
+    <div id="nav-controllers-panel" class="hidden mt-8 max-w-2xl mx-auto w-full flex items-center justify-between gap-4">
+      <button id="prev-btn" class="ripple flex-1 px-4 py-3 bg-gray-100 dark:bg-neutral-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-neutral-700 font-poppins font-bold rounded-xl shadow-sm transition duration-300 inline-flex items-center justify-center space-x-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Sebelumnya</span>
+      </button>
+
+      <button id="next-btn" class="ripple flex-1 px-4 py-3 bg-brand-green hover:bg-brand-greenDark text-white font-poppins font-bold rounded-xl shadow-lg transition duration-300 inline-flex items-center justify-center space-x-2">
+        <span>Selanjutnya</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM FOOTER -->
+  <footer class="glass-morphism mt-auto py-4 border-t border-gray-100 dark:border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-xs text-gray-400 space-y-2 md:space-y-0">
+      <span>&copy; 2026 Media Pembelajaran Bahan Tambahan Pangan. All Rights Reserved.</span>
+      <span>Didesain khusus untuk SMK Agriteknologi Pengolahan Hasil Pertanian</span>
+    </div>
+  </footer>
+
+  <!-- CORE JAVASCRIPT LOGIC -->
+  <script>
+    // ----------------------------------------------------
+    // APP STATE & CONSTANTS
+    // ----------------------------------------------------
+    let currentPage = 1;
+    const totalPages = 13;
+
+    // Page titles lookup table
+    const pageTitles = {
+      1: "Splash Screen",
+      2: "Beranda Utama",
+      3: "Apa itu Bahan Tambahan Pangan?",
+      4: "Sejarah Singkat Penggunaan BTP",
+      5: "Fungsi Bahan Tambahan Pangan",
+      6: "Jenis-Jenis BTP",
+      7: "BTP Alami dan Sintetis",
+      8: "Contoh BTP pada Produk Pangan",
+      9: "Regulasi Penggunaan BTP",
+      10: "Batas Maksimum Penggunaan",
+      11: "Dampak Penggunaan BTP",
+      12: "Mengenal Label Kemasan",
+      13: "Ringkasan Materi"
+    };
+
+    // ----------------------------------------------------
+    // PAGE 5 DATA: FUNCTION CARDS
+    // ----------------------------------------------------
+    const btpFunctions = [
+      { id: 1, icon: "🛡️", name: "Pengawet", desc: "Mencegah pertumbuhan mikroba pembusuk.", detail: "Pengawet memperpanjang masa simpan makanan dengan menghambat pertumbuhan mikroba bakteri, kapang, dan khamir. Sangat krusial untuk mencegah pembentukan racun.", ex: "Natrium Benzoat, Kalium Sorbat" },
+      { id: 2, icon: "🎨", name: "Pewarna", desc: "Memperbaiki atau memberi warna menarik.", detail: "Digunakan untuk menstabilkan atau mengembalikan warna produk yang mungkin memudar selama pemanasan, sekaligus meningkatkan selera makan konsumen.", ex: "Tartrazin (Kuning), Daun Suji (Hijau)" },
+      { id: 3, icon: "🍭", name: "Pemanis", desc: "Memberikan rasa manis pada produk pangan.", detail: "Pemanis alami maupun buatan ditambahkan untuk memperkuat rasa manis tanpa kalori berlebih atau untuk makanan khusus penderita diabetes.", ex: "Gula Tebu, Aspartam, Stevia" },
+      { id: 4, icon: "✨", name: "Penyedap Rasa", desc: "Memperkuat kelezatan aroma dan rasa.", detail: "Mengaktifkan sensor saraf pengecap lidah agar rasa gurih alami bahan pangan (seperti protein daging) terasa lebih kaya dan lezat.", ex: "Mononatrium Glutamat (MSG)" },
+      { id: 5, icon: "🥄", name: "Pengental", desc: "Meningkatkan kekentalan produk cair.", detail: "Membantu menaikkan viskositas atau kekentalan emulsi tanpa mengubah rasa, sehingga saus atau yoghurt tetap lembut di lidah.", ex: "CMC, Gelatin, Agar-Agar" },
+      { id: 6, icon: "🧴", name: "Pengemulsi", desc: "Menyatukan komponen minyak dan air.", detail: "Memiliki gugus hidrofilik (suka air) dan lipofilik (suka lemak). Menjaga emulsi saus atau margarin tidak terpisah.", ex: "Lesitin Kedelai, Monogliserida" },
+      { id: 7, icon: "⏳", name: "Antioksidan", desc: "Mencegah ketengikan akibat oksidasi udara.", detail: "Menghambat proses oksidasi lemak yang memicu bau tengik dan kerusakan nutrisi penting pada makanan berlemak tinggi.", ex: "BHA, BHT, Vitamin C (Asam Askorbat)" },
+      { id: 8, icon: "🧪", name: "Pengatur Keasaman", desc: "Menstabilkan keasaman (pH) produk pangan.", detail: "Penting untuk mencegah pembusukan serta memunculkan sensasi rasa asam segar pada jus buah atau produk fermentasi.", ex: "Asam Sitrat, Asam Laktat" },
+      { id: 9, icon: "🍞", name: "Pengembang", desc: "Mematangkan pori rongga roti & kue.", detail: "Melepaskan gas karbon dioksida ($CO_2$) selama proses pemanggangan agar adonan roti mengembang sempurna.", ex: "Sodium Bikarbonat (Soda Kue)" },
+      { id: 10, icon: "💧", name: "Humektan", desc: "Menjaga kelembapan produk makanan.", detail: "Menyerap uap air lingkungan agar tekstur roti atau permen tetap lunak/kenyal dan tidak mengeras selama penyimpanan.", ex: "Gliserol, Sorbitol" },
+      { id: 11, icon: "🧱", name: "Antikempal", desc: "Mencegah penggumpalan bahan bubuk.", detail: "Menjaga agar bahan pangan berbentuk bubuk (seperti susu bubuk atau garam) tetap remah mengalir bebas saat dituang.", ex: "Kalsium Silikat" },
+      { id: 12, icon: "✨", name: "Pelapis", desc: "Melindungi permukaan buah agar segar.", detail: "Melapisi permukaan kulit buah segar agar penguapan air berkurang, mencegah keriput, dan memberi kilau estetik.", ex: "Lilin Lebah (Beeswax)" },
+      { id: 13, icon: "🧼", name: "Antibuih", desc: "Mencegah busa berlebih saat pengolahan.", detail: "Meminimalkan pembentukan gelembung udara pada cairan pangan selama proses pengemasan agar akurasi volume botol konsisten.", ex: "Dimetilpolisiloksan" },
+      { id: 14, icon: "🍾", name: "Pengkarbonasi", desc: "Memberikan efek gelembung soda menyegarkan.", detail: "Memasukkan gas karbon dioksida ke dalam air minum berkarbonasi untuk memicu gelembung menggelitik yang segar di kerongkongan.", ex: "Gas Karbon Dioksida ($CO_2$)" }
+    ];
+
+    // ----------------------------------------------------
+    // PAGE 6 DATA: CATALOG CATEGORIES
+    // ----------------------------------------------------
+    const catalogData = {
+      pengawet: {
+        title: "Katalog Pengawet Pangan",
+        emoji: "🛡️",
+        chemical: "Natrium Benzoat ($C_7H_5NaO_2$)",
+        caraKerja: "Menghambat sintesis sel membran khamir/kapang pada produk pangan asam ($pH < 4.5$).",
+        industri: "Sangat populer dalam industri saus sambal, kecap manis, sirup buah, dan minuman bersoda ringan.",
+        safety: "Maksimum konsumsi harian (ADI) adalah 0-5 mg/kg berat badan."
+      },
+      pewarna: {
+        title: "Katalog Pewarna Makanan",
+        emoji: "🎨",
+        chemical: "Tartrazin (CI Yellow 19140)",
+        caraKerja: "Zat pewarna azo kuning lemon sintetik larut air tinggi, stabil terhadap degradasi oksidasi cahaya.",
+        industri: "Banyak digunakan pada adonan kue kering, puding instan, wafer krim, dan minuman kemasan rasa buah.",
+        safety: "Harus bersertifikasi food-grade khusus (bukan pewarna kain) dan patuhi kadar izin BPOM."
+      },
+      pemanis: {
+        title: "Katalog Pemanis Rendah Kalori",
+        emoji: "🍭",
+        chemical: "Aspartam ($C_{14}H_{18}N_2O_5$)",
+        caraKerja: "Merupakan peptida dengan kemanisan 200 kali lipat gula tebu asli tanpa meninggalkan sisa rasa pahit.",
+        industri: "Biasa diaplikasikan pada minuman diet bebas gula, yogurt tanpa lemak, dan permen karet bebas gula.",
+        safety: "Tidak boleh dikonsumsi oleh penderita kelainan genetik langka Fenilketonuria (PKU)."
+      },
+      penyedap: {
+        title: "Katalog Penguat Rasa",
+        emoji: "✨",
+        chemical: "Mononatrium Glutamat (MSG)",
+        caraKerja: "Mengikat reseptor asam glutamat pada lidah manusia untuk menstimulasi sensasi rasa gurih 'Umami'.",
+        industri: "Bahan utama industri bumbu mi instan, kaldu blok penyedap sapi/ayam, saus siap saji, dan aneka keripik.",
+        safety: "Klaim 'Sindrom Restoran Cina' tidak terbukti secara klinis, MSG aman dikonsumsi dalam batas wajar sehari-hari."
+      }
+    };
+
+    // ----------------------------------------------------
+    // PAGE 8 DATA: PRODUCT COMPOSITION
+    // ----------------------------------------------------
+    const productsData = {
+      sirup: { name: "Sirup", icon: "🍹", btp: "Pengawet (Natrium Benzoat), Pewarna (Tartrazin), Pengatur Keasaman (Asam Sitrat)", fungsi: "Mencegah fermentasi jamur karena kadar air sirup tinggi, serta memberikan estetika warna buah segar yang konsisten.", alasan: "Sirup disimpan lama setelah dibuka. Tanpa pengawet, spora jamur udara akan langsung merusak kandungan gula tebu di dalamnya." },
+      sosis: { name: "Sosis", icon: "🌭", btp: "Pengawet (Natrium Nitrit), Antioksidan (Asam Askorbat), Pengemulsi (Fosfat)", fungsi: "Nitrit menjaga warna merah segar daging sapi serta mencegah spora bakteri botulinum berbahaya berkembang biak.", alasan: "Daging cincang sangat berisiko tercemar bakteri anaerob dalam kemasan kedap udara. Nitrit memberikan perlindungan mutlak bagi konsumen sosis." },
+      roti: { name: "Roti", icon: "🍞", btp: "Pengembang (Khamir/Yeast), Humektan (Sorbitol), Pengawet (Kalsium Propionat)", fungsi: "Propionat mencegah pertumbuhan kapang berbulu hijau di permukaan roti, sehingga roti tetap empuk selama 7 hari.", alasan: "Kadar kelembapan roti sangat disukai spora kapang. Pengawet memperpanjang distribusi roti dari pabrik pusat ke ritel daerah." },
+      eskrim: { name: "Es Krim", icon: "🍦", btp: "Pengemulsi (Lesitin), Pengental/Penstabil (Karagenan, Guar Gum)", fungsi: "Mencegah pembentukan kristal es yang kasar saat proses pembekuan ulang dan menjaga tekstur meleleh yang lembut.", alasan: "Tanpa penstabil, lemak susu dan air akan terpisah menghasilkan gumpalan es padat kasar yang tidak enak digigit." },
+      soda: { name: "Soda", icon: "🥤", btp: "Pengkarbonasi (Gas $CO_2$), Pemanis (Aspartam/Gula cair), Pengawet (Kalium Sorbat)", fungsi: "Karbonasi memberikan gigitan menggelitik segar pada kerongkongan serta menurunkan pH minuman agar mikroba mati.", alasan: "Konsumen menyukai sensasi soda meletup dingin. Gas $CO_2$ juga berkontribusi sebagai pengawet sekunder secara alami." },
+      permen: { name: "Permen", icon: "🍬", btp: "Pewarna (Allura Red), Humektan (Gliserol), Pelapis (Carnauba Wax)", fungsi: "Memberi kilap mengkilat estetik agar permen tidak saling menempel erat di dalam toples kaca ritel.", alasan: "Gula mudah menyerap kelembapan udara (higroskopis). Lapisan lilin tipis melindunginya dari pencairan selama distribusi." },
+      yoghurt: { name: "Yoghurt", icon: "🥛", btp: "Pengatur Keasaman (Asam Laktat), Pengental (Gelatin), Pemanis (Stevia)", fungsi: "Meningkatkan tekstur lembut kental yogurt pasca fermentasi asam dan menyeimbangkan asam tajam dengan kemanisan aman.", alasan: "Fermentasi alami kadang menyisakan tekstur encer pecah. Gelatin memulihkan homogenitas yogurt premium." },
+      saus: { name: "Saus", icon: "🥫", btp: "Pengental (Pati Termodifikasi), Pengawet (Natrium Benzoat), Pewarna (Ponceau 4R)", fungsi: "Menjaga saus cabai/tomat tetap kental mengalir indah saat dituang dan merah membara meski disimpan di suhu ruang hangat.", alasan: "Saus sering dibuka-tutup konsumen. Benzoat mencegah pembusukan akibat kontak kontaminasi bakteri udara berulang." },
+      mie: { name: "Mie Instan", icon: "🍜", btp: "Pengatur Keasaman (Kalsium Karbonat), Pewarna (Tartrazin), Penguat Rasa (MSG)", fungsi: "Kalsium karbonat mengenyalkan tekstur mi agar tidak hancur lembek saat direbus dalam air mendidih.", alasan: "Mi instan didesain praktis, cepat disajikan, namun harus tetap kenyal elastis menempel di garpu makan konsumen." }
+    };
+
+    // ----------------------------------------------------
+    // INITIALIZATION & EVENT LISTENERS
+    // ----------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Simulate splash loading
+      setTimeout(() => {
+        document.getElementById('loading-container').classList.add('hidden');
+        document.getElementById('start-btn').classList.remove('hidden');
+      }, 1500);
+
+      // Bind start button
+      document.getElementById('start-btn').addEventListener('click', () => {
+        document.getElementById('main-header').classList.remove('hidden');
+        document.getElementById('nav-controllers-panel').classList.remove('hidden');
+        changePage(2);
+      });
+
+      // Bind nav buttons
+      document.getElementById('prev-btn').addEventListener('click', () => {
+        if (currentPage > 2) changePage(currentPage - 1);
+      });
+      document.getElementById('next-btn').addEventListener('click', () => {
+        if (currentPage < totalPages) changePage(currentPage + 1);
+      });
+
+      // Dark Mode logic
+      const darkModeBtn = document.getElementById('dark-mode-btn');
+      darkModeBtn.addEventListener('click', toggleDarkMode);
+
+      // Fullscreen logic
+      document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+
+      // Populate dynamic page contents
+      generateFunctionCards();
+      generateCatalogTabs();
+      generateProductsGrid();
+      setupSliderSimulator();
+      setupHotspots();
+      generateMobileMenu();
+
+      // Default sub-components
+      selectCatalogCategory('pengawet');
+      selectProductDetail('sirup');
+      updateSliderExplanation(2); // Normal
+      showMindMapDetail('core');
+    });
+
+    // ----------------------------------------------------
+    // THEME & VIEWPORT CONTROLLERS
+    // ----------------------------------------------------
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('sun-icon').classList.toggle('hidden', !isDark);
+      document.getElementById('moon-icon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.error("Gagal mengaktifkan mode fullscreen:", err);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // ----------------------------------------------------
+    // NAVIGATION CONTROLLER (SPA Routing)
+    // ----------------------------------------------------
+    function changePage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.add('hidden');
+        page.classList.remove('fade-enter-active');
+      });
+
+      // Show current page with transitions
+      const targetPage = document.getElementById(`page-${pageNum}`);
+      targetPage.classList.remove('hidden');
+      setTimeout(() => {
+        targetPage.classList.add('fade-enter', 'fade-enter-active');
+      }, 50);
+
+      // Update state
+      currentPage = pageNum;
+
+      // Update progress bar
+      const progressPercent = (currentPage / totalPages) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+      document.getElementById('progress-text').innerText = `${currentPage}/${totalPages}`;
+
+      // Show/hide controllers based on page context
+      const navPanel = document.getElementById('nav-controllers-panel');
+      if (currentPage === 1) {
+        document.getElementById('main-header').classList.add('hidden');
+        navPanel.classList.add('hidden');
+      } else {
+        document.getElementById('main-header').classList.remove('hidden');
+        navPanel.classList.remove('hidden');
+        
+        // Disable/Enable Nav buttons
+        document.getElementById('prev-btn').disabled = (currentPage === 2);
+        document.getElementById('prev-btn').classList.toggle('opacity-50', currentPage === 2);
+        
+        // Change Next button label on the last page
+        const nextSpan = document.getElementById('next-btn').querySelector('span');
+        if (currentPage === totalPages) {
+          nextSpan.innerText = "Selesai Belajar";
+          document.getElementById('next-btn').disabled = true;
+          document.getElementById('next-btn').classList.add('opacity-50');
+        } else {
+          nextSpan.innerText = "Selanjutnya";
+          document.getElementById('next-btn').disabled = false;
+          document.getElementById('next-btn').classList.remove('opacity-50');
+        }
+      }
+
+      // Close mobile dropdown menu if open
+      document.getElementById('mobile-menu-dropdown').classList.add('hidden');
+
+      // Scroll to top of page smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
+    // GENERATORS FOR INTERACTIVE ELEMENTS
+    // ----------------------------------------------------
+
+    // PAGE 5: Function Cards populated dynamically (Flip cards)
+    function generateFunctionCards() {
+      const container = document.getElementById('function-cards-container');
+      container.innerHTML = "";
+
+      btpFunctions.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "flip-card w-full h-40 cursor-pointer";
+        card.setAttribute('onclick', `this.classList.toggle('flipped')`);
+
+        card.innerHTML = `
+          <div class="flip-card-inner relative w-full h-full text-center transition-transform duration-500 transform-style-3d">
+            <!-- Front Card -->
+            <div class="flip-card-front absolute inset-0 w-full h-full bg-white dark:bg-brand-darkCard p-4 rounded-xl shadow-sm border border-gray-100 dark:border-neutral-800 flex flex-col items-center justify-center space-y-2">
+              <span class="text-4xl">${item.icon}</span>
+              <h4 class="font-poppins font-bold text-sm text-brand-green dark:text-green-400 leading-tight">${item.name}</h4>
+              <p class="text-[10px] text-gray-400">Klik untuk melihat detail</p>
+            </div>
+            <!-- Back Card (Detail Info) -->
+            <div class="flip-card-back absolute inset-0 w-full h-full bg-brand-green text-white p-3 rounded-xl shadow-sm flex flex-col justify-between items-center text-left">
+              <p class="text-xs font-semibold leading-snug">${item.detail}</p>
+              <div class="w-full text-[10px] border-t border-white/20 pt-1">
+                <span class="font-bold uppercase">Contoh:</span> ${item.ex}
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // PAGE 6: Catalog Tabs & detail loading
+    function generateCatalogTabs() {
+      const tabsContainer = document.getElementById('catalog-tabs');
+      tabsContainer.innerHTML = "";
+
+      Object.keys(catalogData).forEach(key => {
+        const item = catalogData[key];
+        const tabBtn = document.createElement('button');
+        tabBtn.id = `tab-${key}`;
+        tabBtn.className = "px-4 py-2 bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap";
+        tabBtn.innerHTML = `${item.emoji} ${item.title.split(" ")[1]}`;
+        tabBtn.setAttribute('onclick', `selectCatalogCategory('${key}')`);
+        tabsContainer.appendChild(tabBtn);
+      });
+    }
+
+    function selectCatalogCategory(key) {
+      // Manage tab styles
+      Object.keys(catalogData).forEach(k => {
+        const tab = document.getElementById(`tab-${k}`);
+        if (k === key) {
+          tab.className = "px-4 py-2 bg-brand-green text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap";
+        } else {
+          tab.className = "px-4 py-2 bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 text-gray-500 text-xs font-bold rounded-lg transition-colors whitespace-nowrap";
+        }
+      });
+
+      const item = catalogData[key];
+      const display = document.getElementById('catalog-display-box');
+      display.className = "bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 opacity-0 transition-opacity duration-300";
+      
+      setTimeout(() => {
+        display.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4 flex justify-center">
+              <div class="p-6 bg-brand-green/10 rounded-full w-28 h-28 flex items-center justify-center text-5xl floating-anim">
+                ${item.emoji}
+              </div>
+            </div>
+            <div class="md:col-span-8 space-y-3">
+              <h3 class="font-poppins font-extrabold text-xl text-brand-green dark:text-green-400">${item.title}</h3>
+              <div>
+                <span class="text-xs font-bold text-gray-400 uppercase">Nama Senyawa:</span>
+                <p class="text-sm font-semibold text-brand-orange">${item.chemical}</p>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-gray-400 uppercase">Cara Kerja di Makanan:</span>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${item.caraKerja}</p>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-gray-400 uppercase">Penerapan Industri:</span>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${item.industri}</p>
+              </div>
+              <div class="p-3 bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-100 dark:border-red-900/30">
+                <span class="text-xs font-bold text-red-500 uppercase block mb-0.5">Keamanan Konsumsi (ADI):</span>
+                <p class="text-xs text-gray-600 dark:text-gray-300">${item.safety}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        display.classList.remove('opacity-0');
+        display.classList.add('opacity-100');
+      }, 150);
+    }
+
+    // PAGE 8: Products Grid & Details loading
+    function generateProductsGrid() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = "";
+
+      Object.keys(productsData).forEach(key => {
+        const item = productsData[key];
+        const prodBtn = document.createElement('button');
+        prodBtn.id = `prod-btn-${key}`;
+        prodBtn.className = "p-3 bg-gray-50 dark:bg-neutral-800 hover:bg-green-50 dark:hover:bg-neutral-700 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-center space-y-1 transition-all duration-200";
+        prodBtn.innerHTML = `
+          <span class="text-2xl">${item.icon}</span>
+          <span class="text-[10px] font-bold block truncate w-full">${item.name}</span>
+        `;
+        prodBtn.setAttribute('onclick', `selectProductDetail('${key}')`);
+        grid.appendChild(prodBtn);
+      });
+    }
+
+    function selectProductDetail(key) {
+      // Highlight active product in grid
+      Object.keys(productsData).forEach(k => {
+        const btn = document.getElementById(`prod-btn-${k}`);
+        if (k === key) {
+          btn.className = "p-3 bg-brand-green text-white rounded-xl border border-brand-green flex flex-col items-center justify-center space-y-1 transform scale-105 transition-all duration-200 shadow-md";
+        } else {
+          btn.className = "p-3 bg-gray-50 dark:bg-neutral-800 hover:bg-green-50 dark:hover:bg-neutral-700 rounded-xl border border-gray-100 dark:border-neutral-700 flex flex-col items-center justify-center space-y-1 transition-all duration-200";
+        }
+      });
+
+      const item = productsData[key];
+      const panel = document.getElementById('product-detail-panel');
+      panel.className = "bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 opacity-0 transition-opacity duration-300";
+
+      setTimeout(() => {
+        panel.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-3 flex justify-center text-7xl floating-anim">
+              ${item.icon}
+            </div>
+            <div class="md:col-span-9 space-y-3">
+              <h3 class="font-poppins font-extrabold text-xl text-brand-green dark:text-green-400">Penerapan BTP pada: ${item.name}</h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl">
+                  <span class="text-xs font-bold text-gray-400 block mb-1">Daftar BTP yang Sering Digunakan:</span>
+                  <p class="text-xs font-semibold text-brand-green dark:text-green-400 leading-relaxed">${item.btp}</p>
+                </div>
+                <div class="p-3 bg-gray-50 dark:bg-neutral-800 rounded-xl">
+                  <span class="text-xs font-bold text-gray-400 block mb-1">Fungsi Teknologi:</span>
+                  <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${item.fungsi}</p>
+                </div>
+              </div>
+
+              <div class="p-4 bg-orange-50 dark:bg-orange-950/20 border-l-4 border-brand-orange rounded-r-xl">
+                <span class="text-xs font-bold text-brand-orange uppercase block mb-1">Alasan Penggunaan:</span>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${item.alasan}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        panel.classList.remove('opacity-0');
+        panel.classList.add('opacity-100');
+      }, 150);
+    }
+
+    // PAGE 10: Slider Simulator
+    function setupSliderSimulator() {
+      const slider = document.getElementById('btp-slider');
+      slider.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value);
+        updateSliderExplanation(val);
+      });
+    }
+
+    function updateSliderExplanation(val) {
+      const beakerLiquid = document.getElementById('beaker-liquid');
+      const beakerTextValue = document.getElementById('beaker-text-value');
+      const panel = document.getElementById('slider-explanation-panel');
+
+      let color, height, text, title, themeBg, themeText, descPoints;
+
+      switch(val) {
+        case 1: // Underdose
+          color = "#1976D2"; // Blue
+          height = "35"; // Small height path representation
+          text = "25% (Kurang)";
+          title = "Kekurangan Dosis (Sub-optimal)";
+          themeBg = "bg-blue-50/50 dark:bg-blue-950/10";
+          themeText = "text-brand-blue";
+          descPoints = `
+            <li class="flex items-start"><span class="text-brand-blue mr-2">&#10007;</span> Efek pengawetan gagal total; produk pangan cepat busuk sebelum masa kedaluwarsa tiba.</li>
+            <li class="flex items-start"><span class="text-brand-blue mr-2">&#10007;</span> Tekstur produk pecah, berair (sineresis), atau aroma aslinya lekas tengik.</li>
+            <li class="flex items-start"><span class="text-brand-blue mr-2">&#10007;</span> Warna produk terlihat pucat pudar, mengurangi daya tarik estetika pembeli di supermarket.</li>
+          `;
+          break;
+        case 2: // Ideal
+          color = "#2E7D32"; // Green
+          height = "75"; // Mid
+          text = "100% (Sesuai)";
+          title = "Takaran Sesuai Regulasi BPOM";
+          themeBg = "bg-green-50/50 dark:bg-green-950/10";
+          themeText = "text-brand-green";
+          descPoints = `
+            <li class="flex items-start"><span class="text-brand-green mr-2">&#10004;</span> Keamanan terjamin mutlak; ginjal mampu mengurai residu dengan aman tanpa efek samping.</li>
+            <li class="flex items-start"><span class="text-brand-green mr-2">&#10004;</span> Masa simpan produk optimal, bebas pencemaran mikroba jamur jahat.</li>
+            <li class="flex items-start"><span class="text-brand-green mr-2">&#10004;</span> Struktur rasa, kelembutan gigitan, dan warna makanan tetap prima dan estetik.</li>
+          `;
+          break;
+        case 3: // Overdose
+          color = "#D32F2F"; // Red
+          height = "105"; // High
+          text = "300% (Bahaya!)";
+          title = "Kelebihan Dosis (Overdosis Zat Kimia)";
+          themeBg = "bg-red-50/50 dark:bg-red-950/10";
+          themeText = "text-red-600";
+          descPoints = `
+            <li class="flex items-start"><span class="text-red-600 mr-2">&#10007;</span> Menumpuk residu toksik berbahaya pada organ hati dan ginjal secara akumulatif.</li>
+            <li class="flex items-start"><span class="text-red-600 mr-2">&#10007;</span> Pemicu mual mendadak, pusing migrain, gatal alergi kulit, atau hiperaktif anak.</li>
+            <li class="flex items-start"><span class="text-red-600 mr-2">&#10007;</span> Melanggar undang-undang pangan nasional, sanksi denda pidana, dan penarikan paksa produk dari pasar.</li>
+          `;
+          break;
+      }
+
+      // Update Beaker SVG Liquid Height
+      // Using SVG path coordinate logic dynamically (L means line to. The top coordinates of liquid can be dynamically moved)
+      const topY = 110 - parseInt(height);
+      beakerLiquid.setAttribute('d', `M36 108 L64 108 L64 ${topY} L36 ${topY} Z`);
+      beakerLiquid.setAttribute('fill', color);
+      beakerTextValue.innerText = text;
+      beakerTextValue.style.color = color;
+
+      // Update Explanation Panel
+      panel.innerHTML = `
+        <div class="p-6 ${themeBg} rounded-2xl border-l-4" style="border-color: ${color}">
+          <h3 class="font-poppins font-extrabold text-lg ${themeText} mb-2">${title}</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Setiap pabrik pangan wajib melakukan penimbangan presisi menggunakan timbangan analitik digital terkalibrasi demi mencegah fluktuasi dosis.</p>
+          <ul class="space-y-2 text-xs text-gray-600 dark:text-gray-300">
+            ${descPoints}
+          </ul>
+        </div>
+      `;
+    }
+
+    // PAGE 12: Hotspots bedah label kemasan
+    function setupHotspots() {
+      const hotspots = [
+        { id: "hotspot-composition", title: "Komposisi Bahan Lengkap", desc: "Zat tambahan pangan wajib diletakkan di daftar komposisi bahan berurutan dari jumlah persentase paling banyak hingga paling sedikit. Konsumen berhak mengetahui semua rincian bahan penunjang yang masuk ke mulut mereka." },
+        { id: "hotspot-ins", title: "Sistem Penomoran Internasional (Kode INS)", desc: "Kode numerik internasional khusus dari Codex Alimentarius. Contohnya, 'Pengemulsi Lesitin Nabati INS 322(i)' menandakan zat tersebut telah distandardisasi dan lulus uji keamanan di seluruh dunia." },
+        { id: "hotspot-nie", title: "Nomor Izin Edar (NIE) BPOM", desc: "Kode registrasi khusus 'BPOM RI MD/ML' diikuti belasan digit angka unik. Menandakan produk tersebut telah divalidasi aman, diaudit sanitasi pabriknya, dan disetujui untuk diedarkan secara legal di pasar ritel Indonesia." },
+        { id: "hotspot-expiry", title: "Tanggal Kedaluwarsa", desc: "Batas akhir jaminan produsen mengenai kualitas gizi, mutu rasa, kebersihan, dan keamanan pangan. Mengonsumsi makanan melewati batas ini berisiko keracunan akibat penguraian bahan kimia atau pertumbuhan kuman patogen." }
+      ];
+
+      hotspots.forEach(item => {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.addEventListener('click', () => {
+            const container = document.getElementById('label-explanation-container');
+            container.innerHTML = `
+              <div class="p-4 bg-green-50 dark:bg-green-950/20 rounded-xl border border-brand-green/30 space-y-2 animate-pulse">
+                <h4 class="font-poppins font-bold text-sm text-brand-green">${item.title}</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${item.desc}</p>
+                <div class="text-[10px] text-gray-400 pt-2 border-t border-gray-100 dark:border-neutral-800">
+                  ⚡ Klik bulatan hotspot lain di kemasan untuk terus belajar!
+                </div>
+              </div>
+            `;
+          });
+        }
+      });
+    }
+
+    // PAGE 13: Mind Map Clickable details
+    function showMindMapDetail(nodeKey) {
+      const panel = document.getElementById('mindmap-explanation');
+      panel.className = "lg:col-span-6 bg-white dark:bg-brand-darkCard p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-neutral-800 flex flex-col justify-between opacity-0 transition-opacity duration-300";
+
+      let title, content, quote;
+
+      switch(nodeKey) {
+        case 'core':
+          title = "Konsep Utama BTP";
+          content = "Bahan Tambahan Pangan adalah instrumen krusial teknologi modern yang bertujuan meningkatkan umur simpan, mutu sensoris, nilai gizi, dan kepraktisan konsumsi, namun wajib terikat regulasi yang ketat.";
+          quote = "Pangan Sehat, Bangsa Kuat! 🇮🇩";
+          break;
+        case 'def':
+          title = "1. Pengertian BTP";
+          content = "Zat sekunder tambahan (bukan bahan baku utama) yang sengaja dimasukkan dalam rantai olahan pangan untuk memicu fungsi teknologi tertentu sesuai amanat standar BPOM.";
+          quote = "Kejujuran teknologi adalah fondasi industri pangan aman.";
+          break;
+        case 'types':
+          title = "2. Jenis & Fungsi BTP";
+          content = "Mencakup fungsi krusial: Pengawet (proteksi kuman), Pewarna (visualisasi), Pemanis (sensasi rasa), Pengemulsi (homogenitas emulsi), Penyedap (leluasa gurih), hingga Pengatur Keasaman.";
+          quote = "Setiap fungsi memiliki peran spesifik di pabrik pangan.";
+          break;
+        case 'compare':
+          title = "3. Alami & Sintetis";
+          content = "Alami diekstrak langsung dari herba alam (kunyit, daun suji) aman namun kurang stabil panas. Sintetis dirancang kimiawi murni di laboratorium, berdaya tahan tinggi, konsentrasi padat, ramah biaya produksi.";
+          quote = "Bijak memilih bahan menentukan efisiensi dan keamanan pangan.";
+          break;
+        case 'reg':
+          title = "4. Regulasi & Batas Maksimum";
+          content = "Semua penggunaan diawasi ketat oleh BPOM berpatokan pada asupan harian maksimum dunia (Acceptable Daily Intake - ADI). Penimbangan wajib presisi di laboratorium QC pabrik.";
+          quote = "Kepatuhan regulasi menghindarkan industri dari pidana hukum.";
+          break;
+        case 'safety':
+          title = "5. Dampak Keamanan";
+          content = "Dosis tepat memicu kedaulatan pangan, produk bersih, segar, tahan lama dikirim ke pelosok daerah. Dosis salah atau berlebih mengancam gagal ginjal konsumen serta menjatuhkan kredibilitas pabrik.";
+          quote = "Keselamatan konsumen adalah prioritas utama teknolog pangan.";
+          break;
+      }
+
+      setTimeout(() => {
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <h3 class="font-poppins font-extrabold text-lg text-brand-green dark:text-green-400">${title}</h3>
+            <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">${content}</p>
+            <div class="p-3 bg-orange-50 dark:bg-orange-950/20 border-l-4 border-brand-orange rounded-r-xl italic text-xs text-brand-orange font-bold">
+              &ldquo;${quote}&rdquo;
+            </div>
+          </div>
+          <div class="pt-4 border-t border-gray-100 dark:border-neutral-800 text-center">
+            <p class="text-[10px] text-gray-400">Klik node cabang lain pada peta pikiran di sebelah kiri untuk melihat rangkuman.</p>
+          </div>
+        `;
+        panel.classList.remove('opacity-0');
+        panel.classList.add('opacity-100');
+      }, 150);
+    }
+
+    // Generate Mobile Dropdown Menu dynamically
+    function generateMobileMenu() {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const dropdown = document.getElementById('mobile-menu-dropdown');
+      const list = document.getElementById('mobile-nav-list');
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('hidden');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', () => {
+        dropdown.classList.add('hidden');
+      });
+
+      list.innerHTML = "";
+      Object.keys(pageTitles).forEach(numStr => {
+        const num = parseInt(numStr);
+        if (num === 1) return; // Skip splash
+        const item = document.createElement('button');
+        item.className = "text-left w-full px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-neutral-800 transition-colors block";
+        item.innerText = `${num - 1}. ${pageTitles[num]}`;
+        item.setAttribute('onclick', `changePage(${num})`);
+        list.appendChild(item);
+      });
+    }
+
+  </script>
+</body>
+</html>
